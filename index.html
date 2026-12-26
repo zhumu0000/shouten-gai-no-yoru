@@ -288,21 +288,32 @@ candles.forEach(function(c){c.on=false});lit=0;$("#btn-cards").style.display="";
 
 var lastT=performance.now();
 function loop(now){requestAnimationFrame(loop);var t=now/1000;
-ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+ctx.clearRect(0,0,W,H);
+ctx.fillStyle="rgba(16,24,54,.55)";ctx.beginPath();ctx.moveTo(0,H*.80);
+ctx.lineTo(W*.18,H*.72);ctx.lineTo(W*.38,H*.78);ctx.lineTo(W*.58,H*.70);ctx.lineTo(W*.78,H*.77);ctx.lineTo(W,H*.73);
+ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ctx.fillStyle="rgba(10,16,40,.5)";ctx.beginPath();ctx.moveTo(0,H*.86);
+ctx.lineTo(W*.25,H*.80);ctx.lineTo(W*.5,H*.85);ctx.lineTo(W*.75,H*.79);ctx.lineTo(W,H*.84);
+ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ctx.globalCompositeOperation='lighter';
 stars.forEach(function(st){var a=.35+.65*Math.abs(Math.sin(t*1.4+st.ph));
 ctx.globalAlpha=a;ctx.fillStyle="#f5e3bb";ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.29);ctx.fill();});
 ctx.globalAlpha=1;
 parts.forEach(function(p){if(p.delay>0){p.delay--;p.x+=Math.sin(t*2+p.ph)*.6;p.y+=Math.cos(t*1.6+p.ph)*.5;}
 else{
 var dx=p.tx-p.x,dy=p.ty-p.y;
-p.vx+=dx*.0075;p.vy+=dy*.0075;p.vx*=.90;p.vy*=.90;
+var dd=Math.sqrt(dx*dx+dy*dy);p.vx+=dx*.0062;p.vy+=dy*.0062;if(dd>36){p.vx+=-dy*.0015;p.vy+=dx*.0015;}p.vx*=.905;p.vy*=.905;
 var px=p.x-pointer.x,py=p.y-pointer.y,d2=px*px+py*py;
 if(d2<6400){var d=Math.sqrt(d2)||1,f=(80-d)/80*.38;p.vx+=px/d*f;p.vy+=py/d*f;}
 p.x+=p.vx+Math.sin(t*1.1+p.ph)*.13;p.y+=p.vy+Math.cos(t*.9+p.ph)*.11;}
 var dim=(stage===0?.34:stage===3?.5:stage===4?.4:1);
 var tw=(.72+.28*Math.sin(t*3*p.sp+p.ph))*dim;
 ctx.globalAlpha=tw;ctx.fillStyle=p.c;
-ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();});
+ctx.beginPath();ctx.arc(p.x,p.y,p.r*.8,0,6.29);ctx.fill();});
+if(stage>=1&&stage<=2){for(var ci=0;ci<2;ci++){var ca=t*.55+ci*3.14;
+for(var cj=0;cj<46;cj++){var aa=ca-cj*.028,cx2=W/2+Math.cos(aa)*W*.43,cy2=H*.56+Math.sin(aa)*96;
+ctx.globalAlpha=(1-cj/46)*.8;ctx.fillStyle=ci?"#b7d2ed":"#f0d9a0";
+ctx.beginPath();ctx.arc(cx2,cy2,cj<2?2.2:1.15,0,6.29);ctx.fill();}}}
 ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 if(stage>=1&&stage<=2){candles.forEach(function(c){
 ctx.strokeStyle="rgba(253,243,223,.9)";ctx.lineWidth=3;ctx.beginPath();
